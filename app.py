@@ -53,6 +53,7 @@ db = mysql.connector.connect(
     port=os.getenv("MYSQLPORT")
 )
 
+
 # =====================
 # FILTER RUPIAH UNTUK TEMPLATE
 # =====================
