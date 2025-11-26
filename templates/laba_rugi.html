@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laporan Laba Rugi | DOMBIZZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #F3F7F5;
+            margin: 0;
+            padding: 0;
+            font-family: 'League Spartan', sans-serif;
+        }
+        .header {
+            background-color: #2D5A4C;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background: white;
+            margin: 35px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 22px;
+            font-weight: 700;
+            border-bottom: 2px solid #2D5A4C;
+            padding-bottom: 6px;
+        }
+        h3 {
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2D5A4C;
+        }
+        .section-box {
+            margin-bottom: 18px;
+            padding: 8px 0;
+        }
+        .total-box {
+            background: #eaf2ee;
+            padding: 10px 12px;
+            border-left: 4px solid #2D5A4C;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+        th {
+            background-color: #2D5A4C;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 15px;
+        }
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #DDD;
+            font-size: 15px;
+        }
+        tr:hover td {
+            background-color: #F1F5F3;
+        }
+        .summary-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #E9F2EE;
+            border-radius: 10px;
+            border-left: 5px solid #2D5A4C;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+            font-size: 16px;
+        }
+        .summary-label {
+            font-weight: 600;
+        }
+        .summary-value {
+            font-weight: 700;
+        }
+        .btn-back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 18px;
+            background-color: #2D5A4C;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-back:hover {
+            background-color: #3A7A63;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Laporan Laba Rugi
+</div>
+
+<div class="container">
+
+    <h2>Periode Berjalan</h2>
+
+    <div class="section-box">
+        <h3>Pendapatan</h3>
+        <div class="total-box">
+            Total Pendapatan: {{ pendapatan | rupiah }}
+        </div>
+    </div>
+
+    <div class="section-box">
+        <h3>Harga Pokok Penjualan (HPP)</h3>
+        <div class="total-box">
+            Total HPP: {{ hpp | rupiah }}
+        </div>
+    </div>
+
+    <div class="section-box">
+        <h3>Beban</h3>
+        <table>
+            <tr>
+                <th>Akun</th>
+                <th>Jumlah</th>
+            </tr>
+            {% for akun, jumlah in beban_list %}
+            <tr>
+                <td>{{ akun }}</td>
+                <td>{{ jumlah | rupiah }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div class="total-box" style="margin-top:10px;">
+            Total Beban: {{ total_beban | rupiah }}
+        </div>
+    </div>
+
+    <div class="summary-box">
+        <div class="summary-item">
+            <span class="summary-label">Laba Kotor</span>
+            <span class="summary-value">{{ laba_kotor | rupiah }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Laba Bersih</span>
+            <span class="summary-value">{{ laba_bersih | rupiah }}</span>
+        </div>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="btn-back">← Kembali ke Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jurnal Penyesuaian | DOMBIZZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #F3F7F5; font-family: 'League Spartan', sans-serif; margin: 0; padding: 0; }
+        .header {
+            background: #2D5A4C; color: white; padding: 20px;
+            text-align: center; font-size: 28px; font-weight: 700;
+        }
+        .container {
+            width: 90%; max-width: 900px; background: white; margin: 35px auto;
+            padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+        th { background: #2D5A4C; color: white; padding: 12px; }
+        td { padding: 10px; border-bottom: 1px solid #DDD; }
+        .btn-back {
+            background: #2D5A4C; color:white; padding:10px 20px;
+            border-radius:6px; text-decoration:none; display:inline-block;
+            margin-top:20px; font-weight:600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">Jurnal Penyesuaian</div>
+
+<div class="container">
+    <table>
+    <tr>
+        <th>Tanggal</th>
+        <th>Akun</th>
+        <th>Debit</th>
+        <th>Kredit</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for tanggal, akun, debit, kredit, id in data %}
+    <tr>
+        <td>{{ tanggal }}</td>
+        <td>{{ akun }}</td>
+        <td>{{ debit | rupiah }}</td>
+        <td>{{ kredit | rupiah }}</td>
+        <td>
+            <a href="{{ url_for('hapus_jurnal_penyesuaian', id=id) }}"
+               style="background:#cc2f2f;color:white;padding:6px 12px;
+                      border-radius:6px;text-decoration:none;font-weight:600;">
+                Hapus
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+    <a href="{{ url_for('jurnal_penyesuaian') }}" class="btn-back">+ Tambah Penyesuaian Baru</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jurnal Umum | DOMBIZZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #F3F7F5;
+            margin: 0;
+            padding: 0;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .header {
+            background-color: #2D5A4C;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            background: white;
+            margin: 35px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th {
+            background-color: #2D5A4C;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #DDD;
+            font-size: 15px;
+        }
+
+        tr:hover {
+            background-color: #F1F5F3;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #2D5A4C;
+            padding: 10px 18px;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 25px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background-color: #3A7A63;
+        }
+
+        .btn-delete {
+            background: #C0392B;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-delete:hover {
+            background: #E74C3C;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">Jurnal Umum</div>
+
+<div class="container">
+
+    <table>
+        <tr>
+            <th>Tanggal</th>
+            <th>Keterangan</th>
+            <th>Akun</th>
+            <th>Debit</th>
+            <th>Kredit</th>
+            <th>Hapus</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] | rupiah }}</td>
+            <td>{{ row[4] | rupiah }}</td>
+            <td>
+                <a href="{{ url_for('hapus_transaksi', id=row[5]) }}" 
+                   class="btn-delete"
+                   onclick="return confirm('Hapus transaksi ini?');">
+                   Hapus
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- TOMBOL KEMBALI KE DASHBOARD -->
+    <a href="{{ url_for('dashboard') }}" class="btn-back">← Kembali ke Dashboard</a>
+
+</div>
+
+</body>
+</html>

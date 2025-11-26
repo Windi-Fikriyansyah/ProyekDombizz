@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | DOMBIZZ</title>
+    <link href='https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap' rel='stylesheet'>
+    <style>
+        body {
+            background-color: #2D5A4C;
+            font-family: 'League Spartan', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        img {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin: 0 0 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #2D5A4C;
+            box-sizing: border-box; 
+        }
+        button {
+            background-color: white;
+            color: #2D5A4C;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px; 
+        }
+        button:hover {
+            background-color: #e1e1e1;
+        }
+        
+        /* === BAGIAN YANG DIPERBAIKI (CSS) === */
+        .message {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: white; /* Warna default (untuk pesan non-error) */
+        }
+        
+        .message.error {
+            color: #FFD27A; /* Warna kuning untuk error */
+        }
+        /* === AKHIR BAGIAN YANG DIPERBAIKI === */
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.jpg') }}" alt="DOMBIZZ Logo">
+        <h2>Login ke DOMBIZZ</h2>
+        
+        {% if message %}
+            <div class="message {{ 'error' if error else '' }}">
+                {{ message }}
+            </div>
+            {% endif %}
+        
+        <form method="POST">
+            <input type="email" name="email" placeholder="Email" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <button type="submit">Masuk</button>
+        </form>
+    </div>
+</body>
+</html>

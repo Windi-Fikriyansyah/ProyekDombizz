@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saldo Awal | DOMBIZZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #F3F7F5;
+            margin: 0;
+            padding: 0;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .header {
+            background-color: #2D5A4C;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #2D5A4C;
+        }
+
+        form {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #CCC;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .btn-submit {
+            background: #2D5A4C;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn-submit:hover {
+            background: #3A7A63;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #2D5A4C;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #DDD;
+        }
+
+        tr:hover {
+            background: #F1F5F3;
+        }
+
+        .btn-delete {
+            background: #C0392B;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-delete:hover {
+            background: #E74C3C;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #2D5A4C;
+            padding: 10px 18px;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background: #3A7A63;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">Saldo Awal Akun</div>
+
+<div class="container">
+
+    <h2>Input / Ubah Saldo Awal</h2>
+
+    <form method="POST">
+        <label>Nama Akun</label>
+        <input type="text" name="akun" placeholder="Contoh: Kas, Modal, Piutang" required>
+
+        <div class="row">
+            <div class="col">
+                <label>Saldo Debit</label>
+                <input type="number" name="saldo_debit" step="0.01" min="0">
+            </div>
+            <div class="col">
+                <label>Saldo Kredit</label>
+                <input type="number" name="saldo_kredit" step="0.01" min="0">
+            </div>
+        </div>
+
+        <div class="note">
+            Isi salah satu: Debit <b>atau</b> Kredit.  
+            Jika akun bertipe <b>harta</b> biasanya debit. Jika <b>modal/utang</b> biasanya kredit.
+        </div>
+
+        <button type="submit" class="btn-submit">Simpan Saldo Awal</button>
+    </form>
+
+    <h2>Daftar Saldo Awal</h2>
+
+    <table>
+        <tr>
+            <th>Akun</th>
+            <th>Saldo Debit</th>
+            <th>Saldo Kredit</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row.akun }}</td>
+            <td>{{ row.saldo_debit | rupiah }}</td>
+            <td>{{ row.saldo_kredit | rupiah }}</td>
+            <td>
+                <a href="{{ url_for('hapus_saldo_awal', id=row.id) }}"
+                   class="btn-delete"
+                   onclick="return confirm('Hapus saldo awal akun ini?');">
+                   Hapus
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{{ url_for('dashboard') }}" class="btn-back">← Kembali ke Dashboard</a>
+</div>
+
+</body>
+</html>

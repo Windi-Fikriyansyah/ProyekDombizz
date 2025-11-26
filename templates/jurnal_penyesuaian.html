@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jurnal Penyesuaian | DOMBIZZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #F3F7F5;
+            margin: 0;
+            padding: 0;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background: white;
+            margin: 35px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2D5A4C;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #2D5A4C;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #CCC;
+            border-radius: 6px;
+        }
+
+        .btn-add {
+            background: #3A7A63;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-save {
+            background: #2D5A4C;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Jurnal Penyesuaian</h2>
+
+    <form method="POST">
+
+        <label>Tanggal</label>
+        <input type="date" name="tanggal" required>
+
+        <table id="tabel-jurnal">
+            <tr>
+                <th>Akun</th>
+                <th>Debit</th>
+                <th>Kredit</th>
+            </tr>
+
+            <tr>
+                <td><input type="text" name="akun"></td>
+                <td><input type="number" name="debit"></td>
+                <td><input type="number" name="kredit"></td>
+            </tr>
+        </table>
+
+        <button type="button" class="btn-add" onclick="tambahBaris()">+ Tambah Baris</button>
+
+        <button type="submit" class="btn-save">Simpan</button>
+
+    </form>
+</div>
+
+<script>
+    function tambahBaris() {
+        let tabel = document.getElementById("tabel-jurnal");
+        let baris = tabel.insertRow(-1);
+
+        baris.innerHTML = `
+            <td><input type="text" name="akun"></td>
+            <td><input type="number" name="debit"></td>
+            <td><input type="number" name="kredit"></td>
+        `;
+    }
+</script>
+
+</body>
+</html>
